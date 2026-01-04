@@ -55,3 +55,6 @@ tmp/
 
 # virtual environment
 heicConvert
+
+# Claude
+*claude*
