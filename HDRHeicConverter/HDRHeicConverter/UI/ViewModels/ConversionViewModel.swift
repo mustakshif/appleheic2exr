@@ -5,6 +5,7 @@
 //  Created by Claude
 //
 
+import AppKit
 import Foundation
 import Observation
 
@@ -50,6 +51,7 @@ struct ConversionTask: Identifiable {
 
 // MARK: - Conversion ViewModel
 
+@MainActor
 @Observable
 final class ConversionViewModel {
     // MARK: - Published Properties
@@ -68,13 +70,9 @@ final class ConversionViewModel {
     // MARK: - File Management
 
     func addFiles(_ urls: [URL]) {
-        for url in urls {
-            // 检查是否已存在
-            if !tasks.contains(where: { $0.inputURL == url }) {
-                // 验证文件
-                if Task {
-                    await service.validateInput(url)
-                } {
+        Task {
+            for url in urls where !tasks.contains(where: { $0.inputURL == url }) {
+                if await service.validateInput(url) {
                     tasks.append(ConversionTask(from: url))
                 }
             }
@@ -122,7 +120,7 @@ final class ConversionViewModel {
             let result = await service.convert(
                 inputURL: tasks[index].inputURL,
                 outputURL: tasks[index].outputURL,
-                settings: settings
+                jpegQuality: settings.jpegQuality
             )
 
             switch result {
@@ -146,7 +144,6 @@ final class ConversionViewModel {
     }
 
     func cancelConversion() {
-        service.cancel()
         isConverting = false
 
         // 重置处理中的任务
@@ -178,16 +175,4 @@ final class ConversionViewModel {
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         }
     }
-}
-
-// MARK: - Preview
-
-#Preview {
-    let viewModel = ConversionViewModel()
-    viewModel.tasks = [
-        ConversionTask(from: URL(fileURLWithPath: "/tmp/test1.heic")),
-        ConversionTask(from: URL(fileURLWithPath: "/tmp/test2.heic")),
-    ]
-    return ConversionListView()
-        .environmentObject(viewModel)
 }

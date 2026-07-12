@@ -41,8 +41,8 @@ struct ConversionTaskRow: View {
 
     var body: some View {
         HStack {
-            Image(nsImage: NSImage(systemSymbolName: "photo", accessibilityDescription: nil))
-                .foregroundStyle(.accent)
+            Image(systemName: "photo")
+                .foregroundStyle(Color.accentColor)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(task.fileName)
@@ -102,20 +102,4 @@ struct ConversionTaskRow: View {
                 .foregroundStyle(.red)
         }
     }
-}
-
-// MARK: - Preview
-
-#Preview {
-    let sampleTasks = [
-        ConversionTask(from: URL(fileURLWithPath: "/tmp/sample1.heic")),
-        ConversionTask(from: URL(fileURLWithPath: "/tmp/sample2.heic")),
-        ConversionTask(from: URL(fileURLWithPath: "/tmp/sample3.heic")),
-    ]
-    sampleTasks[1].status = .processing
-    sampleTasks[1].progress = 0.5
-    sampleTasks[2].status = .completed
-
-    return ConversionListView(tasks: .constant(sampleTasks))
-        .padding()
 }

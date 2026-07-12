@@ -15,7 +15,7 @@ struct DragDropView: View {
         VStack(spacing: 12) {
             Image(systemName: isDragging ? "arrow.down.doc.fill" : "arrow.down.doc")
                 .font(.system(size: 48))
-                .foregroundStyle(isDragging ? .accent : .secondary)
+                .foregroundStyle(isDragging ? Color.accentColor : Color.secondary)
 
             Text("拖拽 HEIC 文件到此处")
                 .font(.headline)

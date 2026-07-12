@@ -18,6 +18,8 @@
 		AA0008 /* HeicGainMapExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0018; };
 		AA0009 /* JpegGainMapWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0019; };
 		AA0010 /* ConversionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0020; };
+		AA00101 /* UltraHDRBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = AA0024; };
+		AA00102 /* libUltraHDR.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0026; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +37,11 @@
 		AA0020 /* ConversionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversionService.swift; sourceTree = "<group>"; };
 		AA0022 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA0023 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA0024 /* UltraHDRBridge.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = UltraHDRBridge.mm; sourceTree = "<group>"; };
+		AA0025 /* UltraHDRBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UltraHDRBridge.h; sourceTree = "<group>"; };
+		AA0026 /* libUltraHDR.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libUltraHDR.a; sourceTree = "<group>"; };
+		AA0027 /* ultrahdr_api.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ultrahdr_api.h; sourceTree = "<group>"; };
+		AA0028 /* HDRHeicConverter-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "HDRHeicConverter-Bridging-Header.h"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -42,6 +49,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA00102 /* libUltraHDR.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -63,6 +71,8 @@
 				AA0044 /* UI */,
 				AA0045 /* Core */,
 				AA0046 /* Resources */,
+				AA0028 /* HDRHeicConverter-Bridging-Header.h */,
+				AA0055 /* Vendor */,
 			);
 			path = HDRHeicConverter;
 			sourceTree = "<group>";
@@ -117,6 +127,7 @@
 			isa = PBXGroup;
 			children = (
 				AA0049 /* Services */,
+				AA0053 /* Bridge */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -129,6 +140,32 @@
 				AA0020 /* ConversionService.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		AA0053 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				AA0025 /* UltraHDRBridge.h */,
+				AA0024 /* UltraHDRBridge.mm */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		AA0055 /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				AA0056 /* UltraHDR */,
+			);
+			path = Vendor;
+			sourceTree = SOURCE_ROOT;
+		};
+		AA0056 /* UltraHDR */ = {
+			isa = PBXGroup;
+			children = (
+				AA0026 /* libUltraHDR.a */,
+				AA0027 /* ultrahdr_api.h */,
+			);
+			path = UltraHDR;
 			sourceTree = "<group>";
 		};
 		AA0046 /* Resources */ = {
@@ -219,6 +256,7 @@
 				AA0008 /* HeicGainMapExtractor.swift in Sources */,
 				AA0009 /* JpegGainMapWriter.swift in Sources */,
 				AA0010 /* ConversionService.swift in Sources */,
+				AA00101 /* UltraHDRBridge.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -278,7 +316,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -335,7 +373,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -346,6 +384,7 @@
 		AA0072 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "";
@@ -359,6 +398,8 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HDRHeicConverter/Resources/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/UltraHDR";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/Vendor/UltraHDR";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -366,6 +407,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.HDRHeicConverter;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "HDRHeicConverter/HDRHeicConverter-Bridging-Header.h";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -374,6 +416,7 @@
 		AA0073 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "";
@@ -387,6 +430,8 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HDRHeicConverter/Resources/Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Vendor/UltraHDR";
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/Vendor/UltraHDR";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -394,6 +439,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.HDRHeicConverter;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = "HDRHeicConverter/HDRHeicConverter-Bridging-Header.h";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};

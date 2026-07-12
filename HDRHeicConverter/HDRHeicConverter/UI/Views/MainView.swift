@@ -140,10 +140,7 @@ struct MainView: View {
             }
         }
         .sheet(isPresented: $showingSettings) {
-            ExportSettingsSheet(
-                settings: viewModel.settings,
-                originalMetadata: viewModel.tasks.first.map { _ in GainMapMetadata.default }
-            )
+            ExportSettingsSheet(settings: viewModel.settings)
         }
         .alert("提示", isPresented: $showingAlert) {
             Button("确定", role: .cancel) { }
